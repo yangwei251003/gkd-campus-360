@@ -22,7 +22,16 @@ function stair(x,y,old){
  }
  return x< -1.39?Math.min(3.611,2.331+.16*(x+5.18+.1745)/.349):null;
 }
+export const teachingGarden=[
+ [-41.5,66.2,.675,2.23,1.66],[-32.37,64.82,.483,1.73,1.19],[-26.3,76.5,.407,2.44,1.47],
+ [-38.2,79.66,.571,1.95,1.31],[-16,68.18,.436,1.86,1.29],[-15.37,86.42,.294,1.66,1.15],[-29.55,89.24,.292,1.44,.96]
+];
 function west(x,y,old){
+ if(x< -2&&y>60){
+  for(const [u,v,,r] of teachingGarden)if((u-x)**2+(v-y)**2<(r+.38)**2)return null;
+  for(const [u,v] of [[-45.85,74.21],[-20.53,81.34],[-35.07,70.41]])if(Math.abs(x-u)<1.91&&Math.abs(y-v)<.687)return null;
+  return old;
+ }
  if(y<39.45&&x> -1.365)return null;
  if(y<39.45&&x<.12)return stair(x,y,old);
  if(x>-1.41&&y>44.13&&y<53.24)return null;
@@ -66,12 +75,12 @@ export function patchTeachingWalk(layers){
    const u=g.x+i*g.step+386,v=g.y-j*g.step-103;
    const x=c*u-s*v,y=s*u+c*v;
    const k=j*g.width+i,old=g.cells[k];
-   if(fn===west&&(!between(x,-19.5,.16)||!between(y,.04,105.2)))continue;
+   if(fn===west&&(!between(x,-48.6,.16)||!between(y,.04,105.2)))continue;
    const z=fn(x,y,old?old*.01-32:null);
    g.cells[k]=z==null?0:Math.round(3200+100*z);
   }
  };
- edit(-408,-371,101,211,west);
+ edit(-429,-371,101,211,west);
  edit(-309,-255,130,190,east);
 }
 
