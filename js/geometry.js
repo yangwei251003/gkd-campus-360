@@ -1,6 +1,6 @@
 import {reshapeTeaching} from './teaching.js';
 import * as T from '../vendor/three.module.min.js';
-import {GET,clamp,outsideRevision,modelRoot,visitorSite,streetDetail,surfaceRoot,entrySite,entryRoot,porticoSite,trimRoot} from './geo.js';
+import {GET,requestAsset,clamp,outsideRevision,modelRoot,visitorSite,streetDetail,surfaceRoot,entrySite,entryRoot,porticoSite,trimRoot} from './geo.js';
 import {decks,sectionInk,footprint} from './floor-cuts.js';
 import {Scenery} from './scenery.js';
 import {localWest,westJunction,westCourt,bridgeColour,gateMaterial} from './west-surface.js';
@@ -859,7 +859,7 @@ export function restoreDelta(meta,buffer){
 // Group the texture maps to avoid dozens of serial round trips over mobile networks.
 let pack,received=0;
 async function meshFetch(path){
- const r=await fetch(path);
+ const r=await requestAsset(path);
  if(!r.ok)throw Error('资源加载失败 '+path);
  if(!globalThis.TransformStream)return r;
  return new Response(r.body.pipeThrough(new TransformStream({transform(chunk,c){

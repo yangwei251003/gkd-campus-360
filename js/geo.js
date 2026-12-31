@@ -1,3 +1,4 @@
+import {readRooflines} from './rooflines.js';
 export const RAD = Math.PI/180;
 export const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
 export const angle = x=>((x+540)%360+360)%360-180;
@@ -8,8 +9,25 @@ export const formatTime=(x,total=false)=>{
  return (t>=3600||total?p(t/3600)+':':'')+p((t%3600)/60)+':'+p(t%60);
 };
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Queue independent versioned files as soon as 3D is selected, never on 2D-only visits.
+const pending=new Map();
+export function earlyAssets(){
+ for(const part of [modelRoot,surfaceRoot,entryRoot,walkRoot,'assets/teaching/']){
+  for(const name of ['draw.json','draw.bin']){
+   const path=part+name;
+   if(!pending.has(path))pending.set(path,fetch(path).catch(()=>null));
+  }
+ }
+ for(const path of ['assets/maps.pack',walkRoot+'nav.json',walkRoot+'nav.bin']){
+  if(!pending.has(path))pending.set(path,fetch(path).catch(()=>null));
+ }
+}
+export async function requestAsset(path){
+ if(!pending.has(path))return fetch(path);
+ const r=pending.get(path);pending.delete(path);return (await r)||fetch(path);
+}
 export const GET=async(path,type='json')=>{
- const res=await fetch(path);if(!res.ok)throw Error(path+' · '+res.status);if(type==='arrayBuffer'&&/\/(?:nav|paths)\.bin$/.test(path))
+ const res=await requestAsset(path);if(!res.ok)throw Error(path+' · '+res.status);if(type==='arrayBuffer'&&/\/(?:nav|paths)\.bin$/.test(path))
    return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  return res[type]();
 };
@@ -180,7 +198,7 @@ export async function dataset(){
    plan.roads.push(...q.lanes);plan.areas.push(...q.areas);
   }
   if(porticoSite&&field.skyline&&new URLSearchParams(location.search).get('aerial')!=='0'){
-   try{roofs=(await import('./rooflines.js')).readRooflines(field)}
+   try{roofs=readRooflines(field)}
    catch{console.warn('鸟瞰视线数据未加载，沿用默认取景')}
   }
   // The stair and the lower service lane share a horizontal survey with

@@ -24,7 +24,7 @@
 
 使用近期版本的 Chrome、Edge、Firefox 或 Safari，需支持 WebGL 2 和 DecompressionStream。无需账号、地图密钥或后台接口。
 
-1. 解压后在项目根目录运行 `node tools/serve.mjs`，建议 Node.js 22 以上。也可用 `python -m http.server 8080 --bind 127.0.0.1`。
+1. Windows 解压后可双击 `Start.cmd`，保持窗口打开。其他平台在项目根目录运行 `node tools/serve.mjs`，建议 Node.js 22 以上。也可用 `python -m http.server 8080 --bind 127.0.0.1`。
 2. 打开 [本地首页](http://127.0.0.1:8080/)。本地直接读取 `js/`，改完刷新即可。静态资源需要通过 HTTP 读取。
 3. 用 `node tools/check.mjs` 检查地点、资源、网格和路线连通性。
 4. 用 `node tools/export.mjs` 在 `editable/` 中生成可导入三维软件的校园 GLB。详见 [开发说明](DEVELOPMENT.md)。
@@ -36,3 +36,4 @@
 - 2026-12-31　引入校园标志，更新一教入口、二教西侧、柱廊和连接处的首层结构及通行网。增加鸟瞰中键平移与触屏双指控制。推出免后端版本。
 - 公开版保留三维网格、导航、分层行走、静态全景和飞行。实景播放键会自动切换全景站点。为控制下载量和保护隐私，站点图已降采样并对检测到的人脸、车辆等区域作模糊处理。未附长视频、原声、原始拍摄包、全量高斯点云及现场校准档案。
 - 代码使用 [MIT 许可](LICENSE)。标志、照片、模型、地图和第三方库另有范围，使用前请读 [来源与使用说明](THIRD_PARTY.md)。
+

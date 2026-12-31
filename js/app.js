@@ -1,5 +1,5 @@
 import {icon,install} from './icons.js';
-import {RAD,clamp,angle,formatTime,bearing,dist,closest,lowerBound,dataset,levelName,esc,thumbPath,streetDetail} from './geo.js';
+import {earlyAssets,RAD,clamp,angle,formatTime,bearing,dist,closest,lowerBound,dataset,levelName,esc,thumbPath,streetDetail} from './geo.js';
 import {Panorama} from './panorama.js';
 import {WalkPlayer} from './player.js';
 import {Atlas} from './atlas.js';
@@ -179,6 +179,7 @@ class Explorer{
  }
  async prepareWorld(){
   if(this.world?.loaded)return;
+  if(!this.loadingWorld)earlyAssets();
   if(!this.loadingWorld)this.loadingWorld=import('./world.js').then(async({World})=>{
    const instance=new World(this);
    this.world=instance;await instance.load();
@@ -571,8 +572,11 @@ async function boot(){
   db.albums=await albums(db.tour,db.approaches);
   db.lookout=await readLookout(db);
   db.revisits=await readRevisits(db);
-  const app=new Explorer(db);app.free();
-  await app.init();
+  const app=new Explorer(db);
+  const onlyScripts=()=>{if(!navigator.connection?.saveData)import('./world.js').catch(()=>{})};
+  if('requestIdleCallback'in window)requestIdleCallback(onlyScripts,{timeout:2500});
+  else setTimeout(onlyScripts,1200);
+  await app.init();app.free();
   if(new URLSearchParams(location.search).get('measure')==='route'&&app.mode==='world'&&!db.tour.static)
    import('./draw-check.js').then(({openCheck})=>openCheck(app)).catch(()=>app.say('测试工具未载入，请刷新后再试。'));
   if(!db.tour.static&&db.albums)import('./place-pins.js').then(({PlacePins})=>{app.pins=new PlacePins(app)}).catch(()=>{});
