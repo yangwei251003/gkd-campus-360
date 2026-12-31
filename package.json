@@ -1,0 +1,14 @@
+{
+  "name": "gkd-campus-360",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node tools/check.mjs",
+    "start": "node tools/serve.mjs",
+    "export": "node tools/export.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

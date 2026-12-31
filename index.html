@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hans" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#20342f">
+<meta name="description" content="沿着实拍路线转动视角、探索建筑，或在立体校园里自由行走。">
+<title>广科大校园漫游 · 广州校区</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<script type="module">import(location.hostname.endsWith('.github.io')||location.search.includes('packed=1')?'./dist/app.js?v=4855cb0a5267':'./js/app.js')</script>
+</head>
+<body data-mode="view">
+<noscript>请在浏览器中打开 JavaScript 以查看互动校园。</noscript>
+<main id="stage" aria-label="校园漫游">
+ <div id="scenery">
+  <canvas id="photo" aria-label="拖动画面环顾实景，滚轮或双指缩放" tabindex="0"></canvas>
+  <video id="tape" playsinline preload="none" crossorigin="anonymous"></video>
+  <button id="forward" type="button" aria-label="沿实拍路线前进一步" title="向前一步 · ↑"><span></span><span></span></button>
+  <div id="street-steps" class="frost" role="group" aria-label="沿拍摄路线逐步移动" hidden>
+   <button type="button" data-a="step-ahead" title="沿路线前进一个实拍机位（↑）" aria-label="前进一个实拍机位"><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 12 8-7 8 7"/></svg><span>前进</span></button>
+   <button type="button" data-a="step-back" title="退回上一个实拍机位（↓）" aria-label="退回一个实拍机位"><span>后退</span><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 5 8 7 8-7"/></svg></button>
+  </div>
+  <button id="marker" type="button" hidden><i data-i="pin"></i><span></span></button>
+ </div>
+ <div id="world">
+  <canvas id="scene" tabindex="0" aria-label="鸟瞰下中键平移、滚轮缩放，触屏双指平移缩放。第一、三人称拖动环顾，WASD 移动，按住右键转头，双击空格或按 G 起飞降落"></canvas>
+  <div id="labels"></div>
+ </div>
+ <div id="atlas">
+  <canvas id="map" aria-label="全校路线。选择建筑或路线进入实景" tabindex="0"></canvas>
+  <div class="map-note"><span id="scale"></span><span id="credit"></span></div>
+  <div class="map-tools"><button data-a="fit" title="全校范围" aria-label="全校范围"><i data-i="fit"></i></button><button data-a="here" title="返回当前地点" aria-label="返回当前地点"><i data-i="target"></i></button><button data-a="plus" aria-label="放大地图"><i data-i="plus"></i></button><button data-a="minus" aria-label="缩小地图"><i data-i="minus"></i></button></div>
+  <aside id="map-card" hidden></aside>
+ </div>
+ <div class="shade"></div>
+ <header id="header">
+  <button class="brand" data-a="home" title="返回首页" aria-label="返回首页">
+   <img src="favicon.svg" width="43" height="46" alt="广州科技职业技术大学校徽">
+   <span><b id="brand-name">校园漫游</b><small id="campus-name"></small></span>
+  </button>
+  <nav class="tabs frost" aria-label="探索模式">
+   <button data-mode="view" title="实景漫游"><i data-i="pano"></i><span>实景漫游</span></button>
+   <button data-mode="world" title="三维校园"><i data-i="cube"></i><span>三维校园</span></button>
+   <button data-mode="map" title="校园地图"><i data-i="map"></i><span>校园地图</span></button>
+  </nav>
+  <div class="headtools">
+   <button class="finder frost" data-a="find" title="搜索地点（K）" aria-label="搜索地点"><i data-i="search"></i><span>查找地点</span><kbd>K</kbd></button>
+   <button class="circle frost" data-a="how" aria-label="游览说明" title="游览说明"><i data-i="help"></i></button>
+   <button class="circle frost fullscreen" data-a="expand" aria-label="全屏" title="全屏（F）"><i data-i="full"></i></button>
+  </div>
+ </header>
+ <section id="roam" aria-label="三维模式">
+  <div id="eyes" class="frost">
+   <button data-eye="bird"><i data-i="orbit"></i>鸟瞰</button>
+   <button data-eye="first"><i data-i="eye"></i>第一人称</button>
+   <button data-eye="third"><i data-i="walk"></i>第三人称</button>
+  </div>
+  <button class="glass-label frost" data-a="modelLayers"><i data-i="layers"></i><span id="layer-label">场景图层</span></button>
+  <div id="joystick"><div></div></div>
+  <div id="world-hint"></div>
+  <button id="walk-state" type="button" class="frost" hidden title="查看路线与沿途高程">
+   <svg id="walk-arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 28 16 23 5 28Z" fill="currentColor"/></svg>
+   <span><b id="walk-goal"></b><small><span id="walk-origin"></span><span id="walk-meters"></span></small></span>
+   <i data-i="up"></i><span id="walk-progress"></span>
+  </button>
+ </section>
+ <section id="side" aria-label="视角控制">
+   <button class="compass frost" data-a="orient" aria-label="朝向正北" title="朝向正北">
+    <div class="dial"><b>N</b><svg viewBox="0 0 24 36" width="20" height="30"><path d="M12 2L21 22 12 17 3 22Z" fill="var(--hot)"/><path d="M12 34L3 22 12 18 21 22Z" fill="#fffdf5"/></svg></div>
+   </button>
+   <div class="zoom frost"><button data-a="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button><button data-a="minus" aria-label="缩小" title="缩小"><i data-i="minus"></i></button></div>
+   <div id="flight-pad" class="frost" role="group" aria-label="调节飞行高度" hidden>
+    <button type="button" data-lift="up" title="按住上升（空格）"><i data-i="climb"></i>上升</button>
+    <button type="button" data-lift="down" title="按住下降（Shift）"><i data-i="descend"></i>下降</button>
+   </div>
+   <button class="circle frost" data-a="center" title="恢复视角（R）" aria-label="恢复视角"><i data-i="target"></i></button>
+ </section>
+ <div id="status"><span class="spinner"></span><span id="status-text" role="status">正在打开校园全景</span></div>
+ <section id="lower" aria-label="地点与路线">
+  <div class="location">
+   <div class="eyebrow"><span id="live-dot"></span><span id="chapter-no"></span><span class="sep"></span><span id="chapter"></span><span id="level"></span></div>
+   <h1><button data-a="info" aria-label="地点详情"><span id="title">校园漫游</span><i data-i="about"></i></button></h1>
+   <p id="caption"></p>
+   <div id="angle-nav" class="frost" hidden></div>
+  </div>
+  <button id="minimap" data-mode="map" aria-label="打开校园地图" title="打开校园地图（M）">
+   <canvas id="locator"></canvas><span class="pin-north">N</span><span class="map-open"><i data-i="expand"></i></span><span class="mini-label">查看地图</span>
+  </button>
+ </section>
+ <footer class="frost" id="player">
+  <button class="agenda" data-a="list"><i data-i="list"></i><span>游览路线</span></button>
+  <span class="bar-rule"></span>
+  <button class="sub prev" data-a="prev" aria-label="上一地点" title="上一地点"><i data-i="prev"></i></button>
+  <button class="play" data-a="play" aria-label="自动浏览全景" title="自动浏览全景（空格）"><i data-i="play"></i></button>
+  <button class="sub next" data-a="next" aria-label="下一地点" title="下一地点"><i data-i="next"></i></button>
+  <div id="progress">
+    <div class="time" id="elapsed">00:00</div>
+    <div id="rail"><div id="track"><div id="fill"></div></div><div id="ticks"></div>
+     <input type="range" min="0" max="1" value="0" id="seek" aria-label="本段时间" step="1">
+     <output id="scrub" hidden></output>
+    </div>
+    <div class="time" id="length">00:00</div>
+  </div>
+  <button class="sub" data-a="audio" aria-label="原声开关" title="原声开关"><i data-i="sound"></i></button>
+  <button class="sub speed" data-a="speed" title="播放速度">1×</button>
+  <button data-a="quality" id="quality" title="切换清晰度与导出"><span>高清</span><i data-i="up"></i></button>
+  <button class="sub" data-a="more" aria-label="更多选项" title="更多选项"><i data-i="more"></i></button>
+ </footer>
+ <div class="frost" id="drive">
+  <button data-a="list"><i data-i="list"></i><span>游览路线</span></button><span class="bar-rule"></span>
+  <button data-a="plan" title="选择步行起点和目的地"><i data-i="route"></i><span>去哪里</span></button>
+  <button id="flight-toggle" type="button" title="双击空格或按 G 起飞" aria-keyshortcuts="g" hidden><i data-i="takeoff"></i><span>起飞</span></button>
+  <button id="flight-look" type="button" title="俯视脚下（T）" aria-keyshortcuts="t" hidden><i data-i="orbit"></i><span>俯视</span></button>
+  <button data-a="follow"><i data-i="play"></i><span>跟随路线</span></button>
+  <button data-a="ambient" aria-label="随行原声" aria-pressed="false" title="跟随路线时播放同期原声" type="button" hidden><i data-i="mute"></i></button>
+  <button id="walk-speed" title="切换行走速度" aria-label="切换行走速度">1×</button>
+  <button id="walk-end" title="结束步行路线" aria-label="结束步行路线"><i data-i="close"></i></button>
+  <button data-a="real" class="light"><i data-i="pano"></i><span>进入实景</span></button>
+ </div>
+ <div id="clear-tools" role="group" aria-label="精简界面" hidden>
+  <button data-a="clear-play" aria-label="播放或暂停" type="button"><i data-i="play"></i></button>
+  <button data-a="clear-back" aria-label="恢复界面" title="恢复界面（H）" type="button"><i data-i="expand"></i><span>恢复界面</span></button>
+ </div>
+ <div id="toast" hidden role="status"></div>
+ <div id="backdrop" hidden></div>
+ <aside id="library" class="paper" aria-label="游览路线与搜索" hidden>
+   <div class="drawer-top"><h2>游览路线</h2><button class="circle" data-a="close" aria-label="关闭"><i data-i="close"></i></button></div>
+   <label id="search"><i data-i="search"></i><input autocomplete="off" type="search" placeholder="输入楼名、场馆或地点" aria-label="地点搜索"></label>
+   <div id="filters"></div><div id="book"></div>
+ </aside>
+ <section id="panel" role="dialog" class="paper" aria-modal="true" hidden></section>
+ <div id="popover" class="paper" hidden></div>
+</main>
+</body>
+</html>

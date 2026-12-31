@@ -1,0 +1,46 @@
+const paths = {
+ takeoff:'<path d="M3 20h18M4 14l8-11 8 11-8-3zM12 11v5"/>',
+ land:'<path d="M3 20h18M12 3v12m-6-6 6 6 6-6"/>',
+ climb:'<path d="m5 12 7-7 7 7M5 19l7-7 7 7"/>',
+ descend:'<path d="m5 5 7 7 7-7M5 12l7 7 7-7"/>',
+ speed:'<path d="M4.7 19a9.6 9.6 0 1 1 14.6 0M5 13h1.4m.7-4.5 1 1M12 6v1.6M19 13h-1.5M13 14l4-5"/><circle cx="12" cy="15.5" r="1.5"/>',
+ pano:'<ellipse cx="12" cy="12" rx="10" ry="4.2"/><path d="M8 7V4l3 2.2M16 17v3l-3-2.2M12 3C7 3 6 19 12 21M12 3c5 0 6 16 0 18"/>',
+ cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+ map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6 2V5"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ full:'<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/>',
+ expand:'<path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9.2c0-4 6-4 6-.4 0 2.4-3 2.4-3 5.1M12 17h.02"/>',
+ about:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v.3m-1 3.7h1v6m-1.3 0h2.6"/>',
+ fit:'<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/>',
+ orbit:'<path d="M2 13C-1 7 23 2 22 9c-1 5-19 10-20 4zm15 1c1 9-9 8-10 0M8 8c.6-4 5-6 7-2"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ pin:'<path d="M19 10c0 5-7 12-7 12s-7-7-7-12a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.6"/>',
+ target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+ eye:'<path d="M2 12Q12-4 22 12 12 28 2 12"/><circle cx="12" cy="12" r="3.5"/>',
+ walk:'<circle cx="14" cy="4" r="1.7"/><path d="m5 12 2-4 6-1 4 5h3m-7-5-3 6 5 3 1 6M5 21l4-3 1-5"/>',
+ layers:'<path d="m2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5"/>',
+ play:'<path d="M6.75 4.7a1.25 1.25 0 0 1 1.9-1.05l11.2 7.3a1.25 1.25 0 0 1 0 2.1L8.65 20.35a1.25 1.25 0 0 1-1.9-1.05Z" fill="currentColor" stroke="none"/>',
+ pause:'<g fill="currentColor" stroke="none"><rect x="5.5" y="4" width="4.5" height="16" rx="1.35"/><rect x="14" y="4" width="4.5" height="16" rx="1.35"/></g>',
+ next:'<path d="M5 5.25L15.3 12 5 18.75ZM18.8 5v14" fill="currentColor"/>',
+ prev:'<path d="M19 5.25L8.7 12 19 18.75ZM5.2 5v14" fill="currentColor"/>',
+ up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',go:'<path d="m9 6 6 6-6 6"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1m-1 6h1" stroke-width="2.1"/>',
+ sound:'<path d="M3 9v6h4l5 4V5L7 9zM15.6 8.6a5 5 0 0 1 0 6.8M18.6 5.5a9 9 0 0 1 0 13"/>',
+ mute:'<path d="M3 9v6h4l5 4V5L7 9zM16 10l5 5m-5 0 5-5"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',check:'<path d="m4 12 5 5L20 6"/>',
+ more:'<path stroke-width="3.4" d="M5 12h.05m7 0h.05m7 0h.05"/>',
+ bookmark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/>',
+ flag:'<path d="M5 21V4c4-4 8 4 15 0v9c-7 4-11-4-15 0"/>',
+ save:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ corner:'<path d="M3 18v-3a7 7 0 0 1 7-7h10m-6-5 6 5-6 5"/>',
+ sun:'<circle cx="12" cy="12" r="4.5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ route:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H17a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8.5"/>',
+};
+export function icon(id){
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[id]||'')+'</svg>';
+}
+export function install(scope=document){
+ for (const e of scope.querySelectorAll('[data-i]')) e.innerHTML=icon(e.dataset.i);
+}
