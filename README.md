@@ -1,39 +1,66 @@
 # 广科大校园漫游 · 广州校区
 
-[打开全景](https://yangwei251003.github.io/gkd-campus-360/)　[看全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　[从一教门前出发](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=179.79&az=124&el=6&mode=world&eye=first)　[在地图找楼](https://yangwei251003.github.io/gkd-campus-360/#mode=map)
+刚到校，想知道从宿舍到教学楼怎么走？打开地图找楼，切进第一人称走一遍，再用实拍全景记住门口和路口。手机和电脑都能直接打开，无需登录或安装应用。
 
-广州科技职业技术大学广州校区的学生导览作品。沿 8 段路线看 117 处可转动的实拍全景，在三维模型里按楼名找路，或从宿舍区飞到教学楼。地图位置、建筑高度及遮挡处的结构由影像估计，现场请以学校指引为准。这是学生作品，未经学校官方认证。
+**[打开校园漫游](https://yangwei251003.github.io/gkd-campus-360/)**　·　[全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　·　[校园地图](https://yangwei251003.github.io/gkd-campus-360/#mode=map)　·　[下载两分钟飞越短片](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4)　·　[开发资源](https://github.com/yangwei251003/gkd-campus-360/releases/tag/v1.0.0)
 
-![三维校园鸟瞰](screenshots/campus.jpg)
+[![广科大广州校区的三维鸟瞰，点击进入可交互的全校视图](screenshots/campus.jpg)](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)
 
-## 先试一条路线
+**117 处实景全景**　·　**8 段拍摄路线**　·　**43 个建筑轮廓**　·　**114 个步行连通地点**
 
-在地图搜索「一教正门」，点「三维查看」。选第一人称上台阶，再切第三人称看门前空间。想了解另一栋楼在哪里，点「去哪里」选目的地。114 个地点接入步行网，3 个天台机位请在地图中直接打开。
+## 选一个地方出发
 
-| 视角 | 电脑 | 触屏 |
+<table>
+<tr><td width="32%" align="center"><a href="https://yangwei251003.github.io/gkd-campus-360/"><img src="screenshots/qr.png" alt="用手机扫码打开广科大校园漫游" width="162"></a><br>手机扫码体验</td>
+<td>
+
+**第一次来校**　[正门](https://yangwei251003.github.io/gkd-campus-360/#place=gate) → [骏马广场](https://yangwei251003.github.io/gkd-campus-360/#place=horse) → [一教正门](https://yangwei251003.github.io/gkd-campus-360/#place=t1gate&mode=world&eye=first)<br>
+看看广场朝向，再走上台阶，找到一教的门厅。
+
+**去图书馆**　[图书馆大台阶](https://yangwei251003.github.io/gkd-campus-360/#place=steps) → [服务大厅](https://yangwei251003.github.io/gkd-campus-360/#place=libdesk) → [中庭](https://yangwei251003.github.io/gkd-campus-360/#place=libcourt)<br>
+拖动画面看四周，记住入口和馆内的相对位置。
+
+**从宿舍去上课**　[12 栋宿舍侧门](https://yangwei251003.github.io/gkd-campus-360/#place=dorm12&mode=world&eye=third)<br>
+点「去哪里」，搜索教学楼，再跟随路线。3 处天台机位通过地图直接进入。
+
+</td></tr>
+</table>
+
+## 怎么操作
+
+| 场景 | 电脑 | 手机 |
 | --- | --- | --- |
-| 鸟瞰 | 左键旋转，按住滚轮拖动平移，滚动缩放 | 单指旋转，双指一起拖动或捏合 |
-| 二维地图 | 左键或中键平移，滚轮缩放 | 单指平移，双指缩放 |
-| 第一、第三人称 | WASD 或方向键走动，左右键拖动环顾，按 1 或 2 切换 | 左手摇杆，右手转头，双指调视野或跟随距离 |
-| 飞行 | G 起降，空格升高，Shift 下降，T 俯视 | 点起飞、升降、俯视或降落 |
-| 实景 | 拖动环顾，↑ ↓ 换站，空格自动浏览 | 滑动环顾，捏合缩放，点前进或后退 |
+| 全景 | 拖动环顾，滚轮缩放，↑ ↓ 换站 | 滑动环顾，捏合缩放，点箭头换站 |
+| 地图 | 左键或中键拖动，滚轮缩放 | 单指平移，双指缩放 |
+| 鸟瞰 | 左键旋转，按住滚轮平移，滚动缩放 | 单指旋转，双指平移或捏合 |
+| 步行 | WASD 或方向键移动，左右键拖动环顾，1 / 2 切换人称 | 左手摇杆，右手转头，双指调视野或跟随距离 |
+| 飞行 | G 起降，空格上升，Shift 下降，T 俯视 | 点起飞、升降、俯视或降落 |
 
-![手机浏览](screenshots/phone.jpg)
+<details><summary>查看手机界面</summary><img src="screenshots/phone.jpg" width="310" alt="手机竖屏的校园漫游界面"></details>
 
-## 本地开发
+## 这张地图如何做成
 
-使用近期版本的 Chrome、Edge、Firefox 或 Safari，需支持 WebGL 2 和 DecompressionStream。无需账号、地图密钥或后台接口。
+沿着大疆 360° 相机的拍摄路线，选取路口、楼栋入口和室内机位制作全景。用影像估计建筑轮廓、标高与通行面，再将实景站点接到三维步行网络。一教正门的分段台阶、二教西侧及通往五教和六教的连廊都做了局部修复。
 
-1. Windows 解压后可双击 `Start.cmd`，保持窗口打开。其他平台在项目根目录运行 `node tools/serve.mjs`，建议 Node.js 22 以上。也可用 `python -m http.server 8080 --bind 127.0.0.1`。
-2. 打开 [本地首页](http://127.0.0.1:8080/)。本地直接读取 `js/`，改完刷新即可。静态资源需要通过 HTTP 读取。
-3. 用 `node tools/check.mjs` 检查地点、资源、网格和路线连通性。
-4. 用 `node tools/export.mjs` 在 `editable/` 中生成可导入三维软件的校园 GLB。详见 [开发说明](DEVELOPMENT.md)。
+公开网页按需读取 WebP 全景和分块网格。点播放会自动切换站点。为了控制流量并保护隐私，网页不提供连续原片、现场谈话、全量点云或原始测绘资料。公开版与开发包使用相同的校园数据。实景图已降采样并对检测到的人脸、车辆等区域作模糊处理。
 
-预览站使用 `dist/` 的分包脚本。自己部署前运行 `npm ci` 和 `npm run build`，将静态项目根目录设为 Pages 来源。本地带 `?packed=1` 可验证编译版本。日常开发、校验与 GLB 导出无需安装 npm 包。
+## 下载与二次开发
 
-## 范围与版本
+| 下载 | 用途 |
+| --- | --- |
+| [开发包](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/campus-dev.zip) | 网页源码、站点、路线、贴图、模型以及本机启动工具 |
+| [校园模型 GLB](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/campus-glb.zip) | 直接导入支持 WebP 纹理的三维编辑器，575 个网格部件 |
+| [飞越广科大 · 高清版](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-1080p.mp4) | 1080p，30 帧/秒，19 段飞行和 42 处位置标注 |
+| [同步音效与时间码](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-sfx.zip) | 两分钟独立音效轨及 33 条动作时间码 |
 
-- 2026-12-31　引入校园标志，更新一教入口、二教西侧、柱廊和连接处的首层结构及通行网。增加鸟瞰中键平移与触屏双指控制。推出免后端版本。
-- 公开版保留三维网格、导航、分层行走、静态全景和飞行。实景播放键会自动切换全景站点。为控制下载量和保护隐私，站点图已降采样并对检测到的人脸、车辆等区域作模糊处理。未附长视频、原声、原始拍摄包、全量高斯点云及现场校准档案。
-- 代码使用 [MIT 许可](LICENSE)。标志、照片、模型、地图和第三方库另有范围，使用前请读 [来源与使用说明](THIRD_PARTY.md)。
+解压后在 Windows 双击 `Start.cmd`，或在项目根目录运行以下命令。建议 Node.js 22 以上，也可用 Python 3 启动静态服务器。
 
+```sh
+node tools/serve.mjs
+```
+
+打开 [本机首页](http://127.0.0.1:8080/)。使用支持 WebGL 2 和 DecompressionStream 的现代浏览器。默认读取 `js/`，修改后刷新即可。校验资源用 `node tools/check.mjs`，导出模型用 `node tools/export.mjs`。部署到 GitHub Pages 前运行 `npm ci` 和 `npm run build`，本机带 `?packed=1` 可测试部署版。
+
+[开发说明](DEVELOPMENT.md) · [更新记录](CHANGELOG.md) · [来源与素材使用范围](THIRD_PARTY.md) · [反馈问题](https://github.com/yangwei251003/gkd-campus-360/issues)
+
+这是学生制作的非官方导览。建筑背面、遮挡处和部分楼层为估计值，实际通行以现场标识为准。反馈时请写明地点、设备与操作，不要上传未经处理的个人信息。自编代码采用 [MIT](LICENSE) 许可。学校标志、影像、模型、地图和第三方组件分别适用其原有权利及许可。

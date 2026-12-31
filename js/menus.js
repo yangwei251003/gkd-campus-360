@@ -154,6 +154,7 @@ export class Menus{
  how(){
   const db=this.db,p=db.tour,repeat=p.static;
   this.panel('游览说明','<p>'+esc(p.school)+' · '+esc(p.campus)+'</p><p>'+db.clips.length+' 段路线，共 '+db.stations.length+' 个命名地点，全程约 '+(p.meters/1000).toFixed(2)+' 公里。</p>'+
+   '<div class="tour-entries"><b>从这里出发</b><div class="tour-stops"><button data-go="gate">学校正门</button><button data-go="t1gate">一教正门</button><button data-go="library">图书馆</button></div><p>实景可逐站转动观看，三维模式可自由行走。请以校内路牌为准。</p><div class="tour-links"><a href="https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4" target="_blank" rel="noopener">下载两分钟飞越短片 · 119 MB</a><a href="https://github.com/yangwei251003/gkd-campus-360" target="_blank" rel="noopener">项目与源码 ↗</a></div></div>'+
    '<h3>实景漫游</h3><p>拖动环顾，滚轮或双指缩放。点白色箭头或按 ↑，切到下一站，按 ↓ 返回。播放键自动切换站点，时间轴跳转到附近全景，左右键转身。点击地点标题可收藏、查看附近楼层。</p>'+
    (db.albums?'<h3>建筑相册</h3><p>在「查找地点」中选择「建筑」，也可以点击地图卡片上的「看相册」。从任一实拍角度进入全景，用标题下的箭头在同一组照片间切换。</p>':'')+
    (!repeat&&db.albums?'<h3>看建筑方向</h3><p>实景里按 B 或点右侧定位针，停下时转动环顾。白色标签指向已选相册角度或本站介绍。深色「估计」根据三维视线和邻近画面给出大致方向，可能有偏移或遮挡。点标签进入相册复核。</p>':'')+
