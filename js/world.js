@@ -44,7 +44,7 @@ export class World{
   this.firstChoice=(this.db.tour.static||this.db.meshOnly)?'mesh':this.mobile?'photo':'detail';
   this.dusk=false;this.trees=true;this.birdRoute=true;this.footRoute=false;this.tags=true;this.cut='';
   this.pixels=1;this.range=720;this.aim=[0,0,0];this.fov=65;this.back=4.15;
-  this.lag=0;this.idleFrames=0;this.followSpeed=1.7;this.guide=false;this.az=23;this.el=-44;
+  this.lag=0;this.idleFrames=0;this.followSpeed=1;this.guide=false;this.az=23;this.el=-44;
   this.nearCache=null;this.stats={};
   this.placeAt=localPlaces(this.db);
   this.index=new RouteIndex(this.db.clips);this.syncDOM();
@@ -141,7 +141,7 @@ export class World{
   const max=this.software?(still?(this.quality===2?2400000:this.mobile?724000:1550000):this.quality===2?760000:this.mobile?222000:380000)
      :movingGL?(this.mobile?214000:344000)
      :this.quality===2?(this.mobile?1650000:3950000):this.mobile?830000:2040000;
-  const ratio=Math.min(Math.max(devicePixelRatio,still?1.64:this.mobile&&this.mode==='bird'?1.65:1),this.quality===2?2.5:1.72,Math.sqrt(max/(w*h)))*(still||this.emulated&&!movingGL?1:this.pixels);
+  const ratio=Math.min(Math.max(devicePixelRatio,still?1.64:this.mobile&&this.mode==='bird'?1.65:1),this.quality===2?2.5:1.72,Math.sqrt(max/(w*h)))*(still||!this.softMoving&&this.idleFrames>=2||this.emulated&&!movingGL?1:this.pixels);
   const x=Math.max(1,Math.round(w*ratio)),y=Math.max(1,Math.round(h*ratio));
   if(this.canvas.width!==x||this.canvas.height!==y)this.renderer.setSize(x,y,false);
   this.camera.aspect=w/h;
@@ -414,6 +414,10 @@ export class World{
   this.f=this.sequence?this.sequence.step(dt,now):this.f+dt*100*this.followSpeed;
   if(this.f>=clip.frames){
    const next=this.db.clips[clip.index+1];
+   if(next&&!this.ui.player.autoNext){
+    this.f=clip.frames-1;this.stop();
+    this.ui.say('本段实拍结束，已停在原地。可从地图选择下一段。');return;
+   }
    if(!next){
     this.f=clip.frames-1;this.stop();this.ui.say('已到达这次拍摄的终点');return;
    }
@@ -673,7 +677,9 @@ export class World{
  }
  draw(now){
   if(!this.p||!this.live||document.hidden)return;
-  const elapsed=now-(this.lastTime||now-16.67),dt=clamp(elapsed/1000,.002,.082);
+  const elapsed=now-(this.lastTime||now-16.67);
+  // A tab returning from the background cannot spend the hidden time on movement.
+  const dt=elapsed>160 ? .01667 : clamp(elapsed/1000,.001,.060);
   this.lastTime=now;
   const active=this.guide||this.trip.moving||this.target||this.held.size||this.flight.animating||Math.hypot(...this.stick)>.011||!!this.lastTurn&&now-this.lastTurn<90;
   if(this.ui.menus.modal()){this.held.clear();this.flight.release();this.resetJoystick();if(this.guide||this.trip.moving)this.stop()}
@@ -735,13 +741,13 @@ export class World{
   else if(this.canvas.hasAttribute('data-capture'))delete this.canvas.dataset.capture;
   if(active&&!this.ui.menus.modal()&&elapsed<245){
    this.lastN=(this.lastN||0)+1;this.sum=(this.sum||0)+elapsed;
-   if(this.lastN>=24){
+   if(this.lastN>=12){
     const ms=this.sum/this.lastN;
     this.canvas.dataset.fps=(1000/ms).toFixed(1);
     if(this.quality===1){
-     if(ms>40)this.pixels=Math.max(.63,this.pixels*.86);
+     if(ms>31)this.pixels=Math.max(.69,this.pixels*.87);
      if(ms>42&&this.automaticLight&&this.relief&&this.pixels<.89)this.relief=false;
-     if(ms<22)this.pixels=Math.min(1,this.pixels+.042);
+     if(ms<20)this.pixels=Math.min(1,this.pixels+.035);
     }
     this.lastN=0;this.sum=0;
    }

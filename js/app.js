@@ -96,7 +96,7 @@ class Explorer{
   }
   if(this.addressID!==epoch)return;
   const quality=q.get('quality');
-  if(['desktop','mobile','master'].includes(quality)&&this.player.clip.quality[quality])this.player.switchQuality(quality);
+  if(['desktop','mobile','fast'].includes(quality)&&this.player.clip.quality[quality])this.player.switchQuality(quality);
   if(q.has('az')&&Number.isFinite(+q.get('az'))){
    this.player.s.az=angle(+q.get('az'));this.player.s.el=clamp(+q.get('el')||0,-89,89);
    const hfov=+q.get('hfov');
@@ -160,7 +160,7 @@ class Explorer{
   const b=$('#clear-tools [data-a=clear-play]'),world=this.mode==='world';
   const active=world?this.world?.guide||this.world?.trip?.moving:this.player.playing;
   pict(b,active?'pause':'play');
-  b.title=active?'暂停':world?'跟随路线':'自动浏览全景';
+  b.title=active?'暂停':world?'跟随路线':'播放连续实景';
   b.setAttribute('aria-label',b.title);
  }
  clearView(value,remember=true){
@@ -232,7 +232,7 @@ class Explorer{
      const zoom=this.world.returnZoom();
      if(zoom!=null)this.player.s.zoom=zoom;
      await this.player.still(near.k,near.f,{az,el:bird?0:this.world.mode==='first'?this.world.el:0,
-      exact:zoom!=null&&near.distance<.02,decode:!!this.world.capture?.registered});
+      exact:true,decode:true});
      if(this.switchID!==turn)return;
     }
    }
@@ -321,7 +321,7 @@ class Explorer{
   else{
    const p=this.db.byKey.get(d.k).at(d.f);
    await this.setMode('view',null,true);
-   await this.player.still(d.k,d.f,{az:p[4],el:0,reset:true});
+   await this.player.still(d.k,d.f,{az:p[4],el:0,reset:true,exact:true});
    if(mode!=='view')await this.setMode(mode,'first',true);
   }
  }
@@ -362,12 +362,12 @@ class Explorer{
    const btn=control('play');
    pict(btn,p.playing?'pause':'play');
    if(this.mode==='view')this.clearState();
-   btn.setAttribute('aria-label',p.playing?'暂停':'自动浏览全景');
-   btn.title=p.playing?'暂停（空格）':'自动浏览全景（空格）';
+   btn.setAttribute('aria-label',p.playing?'暂停':'播放连续实景');
+   btn.title=p.playing?'暂停（空格）':'播放连续实景（空格）';
    const audio=control('audio');pict(audio,p.muted?'mute':'sound');
    audio.setAttribute('aria-pressed',String(!p.muted));
    ct('.speed',p.speed+'×');
-   ct('#quality span',({master:'4K 100',desktop:'4K',mobile:'流畅'})[p.quality]||'全景');
+   ct('#quality span',({auto:'自动',desktop:'4K',mobile:'高清',fast:'流畅'})[p.quality]||'全景');
    control('prev').disabled=st.number===0&&p.frame===0;
    control('next').disabled=st.number===this.db.stations.length-1;
   }
@@ -391,14 +391,14 @@ class Explorer{
   strip.hidden=!!(p.playing||this.visits?.opened||this.activeCompare);
   if(!strip.hidden){
    const ahead=strip.firstElementChild,back=strip.lastElementChild;
-   const start=f<=c.snap[0],end=f>=c.snap.at(-1);
-   back.disabled=start&&!c.index;
-   ahead.disabled=end&&c.index===this.db.clips.length-1;
-   const prev=start&&!back.disabled?'上段':'后退',next=end&&!ahead.disabled?'下段':'前进';
+   const start=f<=3,end=f>=c.frames-4;
+   back.disabled=start;
+   ahead.disabled=end;
+   const prev='后退',next='前进';
    if(back.firstElementChild.textContent!==prev)back.firstElementChild.textContent=prev;
    if(ahead.lastElementChild.textContent!==next)ahead.lastElementChild.textContent=next;
-   back.setAttribute('aria-label',prev==='上段'?'转到上一段结尾':'退回一个实拍机位');
-   ahead.setAttribute('aria-label',next==='下段'?'转到下一段开头':'前进一个实拍机位');
+   back.setAttribute('aria-label',prev==='上段'?'转到上一段结尾':'沿实景后退');
+   ahead.setAttribute('aria-label',next==='下段'?'转到下一段开头':'沿实景前进');
   }
   const can=!p.playing&&!c.level&&dist(a,b)>.65&&innerHeight>340;
   const q=can?this.pano.screen(bearing(a,b),-13):null;

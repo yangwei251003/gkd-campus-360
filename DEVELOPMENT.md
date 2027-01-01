@@ -13,4 +13,11 @@
 - 先运行 `node tools/export.mjs unpack` 解出 80 张贴图。修改 `editable/` 里的同名 WebP 后用 `node tools/export.mjs pack` 更新 `assets/maps.pack`。纹理图集应保持比例、排列与透明通道。可先备份原包。
 - 教学区增量有独立的可编辑生成器 `tools/teaching_fronts.py`。可选 Python 依赖为 numpy、shapely>=2.1、trimesh、fonttools 和 brotli。运行 `python tools/teaching_fronts.py` 会重建教学区资产。对应旧墙体切除在 `js/teaching.js`，台阶通行面和路径连接在 `js/teaching-walk.js`。更改台阶高度后同步调整这里的标高，重新检查双向步行。
 - `js/movement.js` 读取多层行走网格，`js/paths.js` 读取路径图。对应 nav.bin、paths.bin 均为 gzip 数据。地面移动、飞行和输入分别看 `world.js`、`flight.js` 和 `controls.js`。调整镜头后要验证鸟瞰连续缩放、摇杆和转头同时操作、手指抬起、切换人称和降落。
-- 资源目录没有整段视频或高斯训练输入。要接入自己的长视频，请从 `js/player.js` 的 startVideo 和 `js/geo.js` 的数据加载开始，设置章节清晰度并使用自己的已授权文件。
+
+## 1.1 连续实景
+
+- 网页运行时从同账号的影像仓库加载流媒体。每段实拍从 0 开始，25 帧/秒，轨迹为每秒 100 个时间单位。站点预览和缩略图内置，高清原图和视频按需联网加载。
+- 入口在 `js/player.js` 和 `js/stream.js`。更换素材时同时更新内置预览、高清站点和视频，不然加载完后会出现不同画面。自建站点请将 assetRoot、sourceRoot 改成自己已获授权的静态资源地址，并允许跨域读取。直接双击 HTML 无法运行。
+- assetRoot 下的 `panos/<k>/<补零6位的f>.jpg` 为站点图。`walk/<k>/` 提供流畅版。sourceRoot 下的 `desktop/<k>/`、`mobile/<k>/` 提供 4K、HD。每个视频目录包含 init.mp4、index.m3u8 和从 0000.m4s 开始的 4 秒分段，末段可能更短。调整编码时同步修改 codec 标识。
+- 浏览器用 Media Source Extensions 排队加载，按视频解码时间更新视线和地图。仅支持原生 HLS 的设备走兼容播放路径。原片停录处默认停下，画质切换保持进度。网络受限时可以继续使用内置站点和三维地图。
+- 网站展示校园导览影像，未打包现场录音、相机文件或测量资料。二次分发前应核对涉及人物、车辆与校园标志的使用权限。

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#20342f">
-<meta name="description" content="从校门到一教，从宿舍到图书馆。在广州科技职业技术大学广州校区的 117 处实拍全景间换站，打开三维地图找楼或跟随路线步行。">
+<meta name="description" content="从校门到一教，从宿舍到图书馆。沿广州科技职业技术大学广州校区的 8 段连续实拍路线漫游，环看 117 处高清全景，打开三维地图找楼或跟随路线步行。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="广科大校园漫游 · 广州校区">
-<meta property="og:description" content="从校门到一教，从宿舍到图书馆。在广州科技职业技术大学广州校区的 117 处实拍全景间换站，打开三维地图找楼或跟随路线步行。">
+<meta property="og:description" content="从校门到一教，从宿舍到图书馆。沿广州科技职业技术大学广州校区的 8 段连续实拍路线漫游，环看 117 处高清全景，打开三维地图找楼或跟随路线步行。">
 <meta property="og:image" content="https://yangwei251003.github.io/gkd-campus-360/screenshots/campus.jpg">
 <meta property="og:image:alt" content="广州校区三维校园鸟瞰与建筑标注">
 <meta property="og:url" content="https://yangwei251003.github.io/gkd-campus-360/">
@@ -18,21 +18,21 @@
 <!-- fast-start -->
 <link rel="preload" as="fetch" crossorigin href="data/guide.json">
 <link rel="preload" as="image" href="media/views/0276/000000.webp">
-<script>if(location.hostname.endsWith(".github.io")||location.search.includes("packed=1"))for(const href of ["dist/app.js?v=b1dda0ae162d","dist/part-PZGNAYF7.js","dist/part-ET4WMPMN.js","dist/part-HSBSMJ6T.js","dist/part-7F3QEINP.js"]){const l=document.createElement("link");l.rel="modulepreload";l.href=href;document.head.append(l)}</script>
+<script>if(location.hostname.endsWith(".github.io")||location.search.includes("packed=1"))for(const href of ["dist/app.js?v=1b31ece9a149","dist/part-PZGNAYF7.js","dist/part-ET4WMPMN.js","dist/part-HSBSMJ6T.js","dist/part-7F3QEINP.js"]){const l=document.createElement("link");l.rel="modulepreload";l.href=href;document.head.append(l)}</script>
 <!-- /fast-start -->
 <link rel="stylesheet" href="base.css">
-<script type="module">import(location.hostname.endsWith('.github.io')||location.search.includes('packed=1')?'./dist/app.js?v=b1dda0ae162d':'./js/app.js')</script>
+<script type="module">import(location.hostname.endsWith('.github.io')||location.search.includes('packed=1')?'./dist/app.js?v=1b31ece9a149':'./js/app.js')</script>
 </head>
 <body data-mode="view">
 <noscript>请在浏览器中打开 JavaScript 以查看互动校园。</noscript>
 <main id="stage" aria-label="校园漫游">
  <div id="scenery">
   <canvas id="photo" aria-label="拖动画面环顾实景，滚轮或双指缩放" tabindex="0"></canvas>
-  <video id="tape" playsinline preload="none" crossorigin="anonymous"></video>
+  <video id="tape" muted playsinline preload="none" crossorigin="anonymous"></video>
   <button id="forward" type="button" aria-label="沿实拍路线前进一步" title="向前一步 · ↑"><span></span><span></span></button>
   <div id="street-steps" class="frost" role="group" aria-label="沿拍摄路线逐步移动" hidden>
-   <button type="button" data-a="step-ahead" title="沿路线前进一个实拍机位（↑）" aria-label="前进一个实拍机位"><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 12 8-7 8 7"/></svg><span>前进</span></button>
-   <button type="button" data-a="step-back" title="退回上一个实拍机位（↓）" aria-label="退回一个实拍机位"><span>后退</span><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 5 8 7 8-7"/></svg></button>
+   <button type="button" data-a="step-ahead" title="沿实景前进约 1.6 秒（↑）" aria-label="沿实景前进"><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 12 8-7 8 7"/></svg><span>前进</span></button>
+   <button type="button" data-a="step-back" title="沿实景后退约 1.6 秒（↓）" aria-label="沿实景后退"><span>后退</span><svg viewBox="0 0 24 17" aria-hidden="true"><path d="m4 5 8 7 8-7"/></svg></button>
   </div>
   <button id="marker" type="button" hidden><i data-i="pin"></i><span></span></button>
  </div>
@@ -105,7 +105,7 @@
   <button class="agenda" data-a="list"><i data-i="list"></i><span>游览路线</span></button>
   <span class="bar-rule"></span>
   <button class="sub prev" data-a="prev" aria-label="上一地点" title="上一地点"><i data-i="prev"></i></button>
-  <button class="play" data-a="play" aria-label="自动浏览全景" title="自动浏览全景（空格）"><i data-i="play"></i></button>
+  <button class="play" data-a="play" aria-label="播放连续实景" title="播放连续实景（空格）"><i data-i="play"></i></button>
   <button class="sub next" data-a="next" aria-label="下一地点" title="下一地点"><i data-i="next"></i></button>
   <div id="progress">
     <div class="time" id="elapsed">00:00</div>
@@ -117,7 +117,7 @@
   </div>
   <button class="sub" data-a="audio" aria-label="原声开关" title="原声开关"><i data-i="sound"></i></button>
   <button class="sub speed" data-a="speed" title="播放速度">1×</button>
-  <button data-a="quality" id="quality" title="切换清晰度与导出"><span>高清</span><i data-i="up"></i></button>
+  <button data-a="quality" id="quality" title="切换播放画质"><span>高清</span><i data-i="up"></i></button>
   <button class="sub" data-a="more" aria-label="更多选项" title="更多选项"><i data-i="more"></i></button>
  </footer>
  <div class="frost" id="drive">

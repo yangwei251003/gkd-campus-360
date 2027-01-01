@@ -154,8 +154,8 @@ export class Menus{
  how(){
   const db=this.db,p=db.tour,repeat=p.static;
   this.panel('游览说明','<p>'+esc(p.school)+' · '+esc(p.campus)+'</p><p>'+db.clips.length+' 段路线，共 '+db.stations.length+' 个命名地点，全程约 '+(p.meters/1000).toFixed(2)+' 公里。</p>'+
-   '<div class="tour-entries"><b>从这里出发</b><div class="tour-stops"><button data-go="gate">学校正门</button><button data-go="t1gate">一教正门</button><button data-go="library">图书馆</button></div><p>实景可逐站转动观看，三维模式可自由行走。请以校内路牌为准。</p><div class="tour-links"><a href="https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4" target="_blank" rel="noopener">下载两分钟飞越短片 · 119 MB</a><a href="https://github.com/yangwei251003/gkd-campus-360" target="_blank" rel="noopener">项目与源码 ↗</a></div></div>'+
-   '<h3>实景漫游</h3><p>拖动环顾，滚轮或双指缩放。点白色箭头或按 ↑，切到下一站，按 ↓ 返回。播放键自动切换站点，时间轴跳转到附近全景，左右键转身。点击地点标题可收藏、查看附近楼层。</p>'+
+   '<div class="tour-entries"><b>从这里出发</b><div class="tour-stops"><button data-go="gate">学校正门</button><button data-go="t1gate">一教正门</button><button data-go="library">图书馆</button></div><p>点播放沿实拍路线连续前行，拖动画面可以转头。三维模式可自由行走。请以校内路牌为准。</p><div class="tour-links"><a href="https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4" target="_blank" rel="noopener">下载两分钟飞越短片 · 119 MB</a><a href="https://github.com/yangwei251003/gkd-campus-360" target="_blank" rel="noopener">项目与源码 ↗</a></div></div>'+
+   '<h3>实景漫游</h3><p>拖动环顾，滚轮或双指缩放。点播放或按空格沿实拍路线走，点箭头或按 ↑ 前进一步，↓ 后退。拖动时间轴定位，左右键转身。上一地点和下一地点可直接换站。不同拍摄段之间会停下。点击地点标题可收藏、查看附近楼层。</p>'+
    (db.albums?'<h3>建筑相册</h3><p>在「查找地点」中选择「建筑」，也可以点击地图卡片上的「看相册」。从任一实拍角度进入全景，用标题下的箭头在同一组照片间切换。</p>':'')+
    (!repeat&&db.albums?'<h3>看建筑方向</h3><p>实景里按 B 或点右侧定位针，停下时转动环顾。白色标签指向已选相册角度或本站介绍。深色「估计」根据三维视线和邻近画面给出大致方向，可能有偏移或遮挡。点标签进入相册复核。</p>':'')+
    (!repeat&&db.albums?'<h3>第一人称近景</h3><p>电脑默认使用近景高斯，触屏或内存较小的设备优先显示近景视差。点“跟随路线”按原速前进，沿线的视频为三维画面连续取色。停步时，系统也会在附近查找实拍帧。点图层可关闭连续取色、检查深度依据或切换白模。远离拍摄路线时显示建筑网格。点跟随栏的扬声器可听同期原声。</p>':'')+
@@ -228,9 +228,9 @@ export class Menus{
  }
  quality(anchor){
   const p=this.ui.player,q=p.clip.quality;
-  const c={auto:'自动选择<small>根据当前设备选择</small>',desktop:'高清 4K<small>3840 × 1920 · 25 fps · AVC</small>',mobile:'流畅 HD<small>1920 × 960 · 25 fps · AVC</small>',master:'主片 4K<small>3840 × 1920 · 100 fps · HEVC 10 位</small>'};
+  const c={auto:'自动选择<small>先走起来，再根据网速选择画质</small>',fast:'流畅<small>1920 × 960 · 节省流量</small>',desktop:'高清 4K<small>3840 × 1920 · 25 fps · AVC</small>',mobile:'高清 HD<small>1920 × 960 · 本机高清码率</small>',master:'主片 4K<small>3840 × 1920 · 100 fps · HEVC 10 位</small>'};
   this.popup('<h3>播放画质</h3>'+Object.entries(c).map(([k,v])=>(k==='auto'||q[k])?row('q-'+k,v,p.mode===k):'').join('')+
-   '<p class="notes">静止站点使用独立全景图。'+(q.master?'主片需要设备支持 HEVC Main 10 解码。':'')+'</p>'+
+   '<p class="notes">停在站点时会加载 4K 全景原图。连续播放不含现场原声。'+(q.master?'主片需要设备支持 HEVC Main 10 解码。':'')+'</p>'+
    (this.db.ready.local?'<hr>'+row('export','影片与原帧导出',false,'save'):''),'',anchor);
  }
  export(){

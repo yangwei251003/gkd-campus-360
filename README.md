@@ -1,12 +1,12 @@
 # 广科大校园漫游 · 广州校区
 
-刚到校，想知道从宿舍到教学楼怎么走？打开地图找楼，切进第一人称走一遍，再用实拍全景记住门口和路口。手机和电脑都能直接打开，无需登录或安装应用。
+刚到校，想知道从宿舍到教学楼怎么走？打开地图找楼，切进第一人称走一遍，再用实拍全景记住门口和路口。点实景下方的播放键，沿 8 段拍摄路线连续前进，拖动画面可以转头。手机和电脑都能直接打开。
 
-**[打开校园漫游](https://yangwei251003.github.io/gkd-campus-360/)**　·　[全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　·　[校园地图](https://yangwei251003.github.io/gkd-campus-360/#mode=map)　·　[下载两分钟飞越短片](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4)　·　[开发资源](https://github.com/yangwei251003/gkd-campus-360/releases/tag/v1.0.0)
+**[打开校园漫游](https://yangwei251003.github.io/gkd-campus-360/)**　·　[全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　·　[校园地图](https://yangwei251003.github.io/gkd-campus-360/#mode=map)　·　[下载两分钟飞越短片](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4)　·　[开发资源](https://github.com/yangwei251003/gkd-campus-360/releases)
 
 [![广科大广州校区的三维鸟瞰，点击进入可交互的全校视图](screenshots/campus.jpg)](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)
 
-**117 处实景全景**　·　**8 段拍摄路线**　·　**43 个建筑轮廓**　·　**114 个步行连通地点**
+**117 处 4K 全景**　·　**70 分 32 秒连续实拍**　·　**43 个建筑轮廓**　·　**114 个步行连通地点**
 
 ## 选一个地方出发
 
@@ -30,7 +30,7 @@
 
 | 场景 | 电脑 | 手机 |
 | --- | --- | --- |
-| 全景 | 拖动环顾，滚轮缩放，↑ ↓ 换站 | 滑动环顾，捏合缩放，点箭头换站 |
+| 全景 | 空格播放或暂停，↑ ↓ 小步进退，拖动环顾 | 点播放沿路线前进，点箭头小步移动，捏合缩放 |
 | 地图 | 左键或中键拖动，滚轮缩放 | 单指平移，双指缩放 |
 | 鸟瞰 | 左键旋转，按住滚轮平移，滚动缩放 | 单指旋转，双指平移或捏合 |
 | 步行 | WASD 或方向键移动，左右键拖动环顾，1 / 2 切换人称 | 左手摇杆，右手转头，双指调视野或跟随距离 |
@@ -38,17 +38,23 @@
 
 <details><summary>查看手机界面</summary><img src="screenshots/phone.jpg" width="310" alt="手机竖屏的校园漫游界面"></details>
 
+## 从实景里认路
+
+- **跟着镜头走**　从 [12 栋侧门](https://yangwei251003.github.io/gkd-campus-360/#place=dorm12) 点播放。拖动进度条可以定位到这段路线里的具体时刻，前进和后退每次约 1.6 秒。上一地点和下一地点可直接换站。遇到停录间隔，默认停在原地。
+- **看清楼名和入口**　到站时先显示预览图，再加载 3840 × 1920 的全景。连续播放优先使用流畅版。视频不含现场声音。手机端建议使用 Wi-Fi。
+- **从空中看路线**　[从 12 栋上空开始](https://yangwei251003.github.io/gkd-campus-360/#place=dorm12&mode=world&eye=first&layer=mesh&fly=112&az=253&el=-25)，切回实景时会选择附近的拍摄位置。三维视角可以自由移动，实拍只能沿实际拍摄轨迹前进。
+
 ## 这张地图如何做成
 
 沿着大疆 360° 相机的拍摄路线，选取路口、楼栋入口和室内机位制作全景。用影像估计建筑轮廓、标高与通行面，再将实景站点接到三维步行网络。一教正门的分段台阶、二教西侧及通往五教和六教的连廊都做了局部修复。
 
-公开网页按需读取 WebP 全景和分块网格。点播放会自动切换站点。为了控制流量并保护隐私，网页不提供连续原片、现场谈话、全量点云或原始测绘资料。公开版与开发包使用相同的校园数据。实景图已降采样并对检测到的人脸、车辆等区域作模糊处理。
+网页按需读取全景和分块网格。连续实拍和高清站点从[影像仓库](https://github.com/yangwei251003/gkd-campus-walk)按需加载，普通开发只需下载网页工程。公开版和开发包使用同一套站点与路线。相机原始文件、现场录音、原始定位记录、点云和测绘档案未随网页发布。
 
 ## 下载与二次开发
 
 | 下载 | 用途 |
 | --- | --- |
-| [开发包](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/campus-dev.zip) | 网页源码、站点、路线、贴图、模型以及本机启动工具 |
+| [开发包](https://github.com/yangwei251003/gkd-campus-360/archive/refs/heads/main.zip) | 源码、站点预览、路线、贴图、模型及本机启动工具。4K 原图和连续实拍需联网 |
 | [校园模型 GLB](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/campus-glb.zip) | 直接导入支持 WebP 纹理的三维编辑器，575 个网格部件 |
 | [飞越广科大 · 高清版](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-1080p.mp4) | 1080p，30 帧/秒，19 段飞行和 42 处位置标注 |
 | [同步音效与时间码](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-sfx.zip) | 两分钟独立音效轨及 33 条动作时间码 |

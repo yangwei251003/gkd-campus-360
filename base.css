@@ -738,7 +738,7 @@ body[data-mode=world]:not([data-eye=bird]) #world-hint{max-width:calc(50vw - 332
  #flight-pad button+button{border-top:none;border-left:1px solid #fff3}
 }
 
-#quality, #player [data-a=audio], #walk-audio { display:none!important }
+#player [data-a=audio], #walk-audio { display:none!important }
 body[data-load] #world { background: linear-gradient(140deg,#134036,#305c50 65%,#487563) }
 body[data-load] #scene,body[data-load] #roam,body[data-load] #side,body[data-load] #walkbar {visibility:hidden}
 body[data-load] #status{max-width:92vw;white-space:normal;text-align:center;line-height:1.6}
