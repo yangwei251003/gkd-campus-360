@@ -6,6 +6,8 @@ export class WalkPlayer{
   this.mode='auto';this.speed=1;this.playing=false;this.movie=false;
   this.mobile=matchMedia('(pointer:coarse)').matches||innerWidth<800;
   this.leanDecoder=!pano.g?.texSubImage3D||pano.max<3840;
+  this.nativeOnly=!(window.MediaSource||window.ManagedMediaSource)?.isTypeSupported?.('video/mp4; codecs="avc1.640028"')||
+    (!window.MediaSource&&!!tape.canPlayType('application/vnd.apple.mpegurl'));
 
   this.serial=0;this.muted=true;this.autoNext=false;this.lockNorth=false;
   this.walkStep=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -184,7 +186,7 @@ export class WalkPlayer{
    this.live=true;
    delete this.pano.node.dataset.still;
    this.pano.node.dataset.video=[clip.id,frame,v.videoWidth,v.videoHeight].join(',');
-   const label=v.videoWidth>=3800?'desktop':this.stream?.mode==='mobile'?'mobile':'fast';
+   const label=v.videoWidth>=3800?'desktop':this.stream?.renditions?.get(Math.floor(sec/4))==='mobile'?'mobile':'fast';
    if(label!==this.used){this.used=label;force=true}
    if(first||force)this.ev.hide();
    if(this.stepEnd!=null&&(this.reverse?frame<=this.stepEnd+2:frame>=this.stepEnd-2)){

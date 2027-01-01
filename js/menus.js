@@ -227,10 +227,10 @@ export class Menus{
    '',anchor);
  }
  quality(anchor){
-  const p=this.ui.player,q=p.clip.quality;
+  const p=this.ui.player,q=p.nativeOnly?{fast:true}:p.clip.quality;
   const c={auto:'自动选择<small>先走起来，再根据网速选择画质</small>',fast:'流畅<small>1920 × 960 · 节省流量</small>',desktop:'高清 4K<small>3840 × 1920 · 25 fps · AVC</small>',mobile:'高清 HD<small>1920 × 960 · 本机高清码率</small>',master:'主片 4K<small>3840 × 1920 · 100 fps · HEVC 10 位</small>'};
   this.popup('<h3>播放画质</h3>'+Object.entries(c).map(([k,v])=>(k==='auto'||q[k])?row('q-'+k,v,p.mode===k):'').join('')+
-   '<p class="notes">停在站点时会加载 4K 全景原图。连续播放不含现场原声。'+(q.master?'主片需要设备支持 HEVC Main 10 解码。':'')+'</p>'+
+   '<p class="notes">停在站点时会加载 4K 全景原图。'+(p.nativeOnly?'这台设备使用兼容播放，只支持流畅视频。':'网络慢时会暂时改用流畅画质。')+'连续播放不含现场原声。'+(q.master?'主片需要设备支持 HEVC Main 10 解码。':'')+'</p>'+
    (this.db.ready.local?'<hr>'+row('export','影片与原帧导出',false,'save'):''),'',anchor);
  }
  export(){

@@ -9,6 +9,7 @@ const path=(k,key)=>key==='fast'?assetRoot+'walk/'+k+'/':sourceRoot+key+'/'+k+'/
 const part=i=>i===-1?'init.mp4':String(i).padStart(4,'0')+'.m4s';
 const cache=new Map();
 let bytes=0,nearbyRate=0,penalty=0;
+const now=()=>performance.now();
 function store(url,data){
  if(cache.has(url))return;
  bytes+=data.byteLength;cache.set(url,data);
@@ -42,7 +43,7 @@ export function warm(k,f){
 export class RouteStream{
  constructor(video,clip,target,mode,options){
   this.video=video;this.clip=clip;this.target=target;this.mode=mode;this.opt=options;
-  this.stopped=false;this.abort=new AbortController();
+  this.renditions=new Map();this.queued=null;this.retryAt=0;this.stopped=false;this.abort=new AbortController();
   const MS=window.MediaSource||window.ManagedMediaSource;
   const low=path(clip.id,'fast');
   this.native=!MS?.isTypeSupported?.(mime('fast'))||(!window.MediaSource&&video.canPlayType('application/vnd.apple.mpegurl'));
@@ -78,34 +79,44 @@ export class RouteStream{
   const [init,chunk]=await Promise.all([-1,i].map(n=>get(base+part(n),this.abort.signal,limit)));
   return {key,init,chunk}
  }
+ // The queue is always indexed on the same 4-second clock, including after a bitrate change.
+ // A slow HD server must not stop an otherwise healthy stream from Pages.
  async fetchPart(i,first){
-  const auto=this.mode==='auto',signal=this.abort.signal;
-  const ahead=this.buffered()-this.video.currentTime;
+  const auto=this.mode==='auto',signal=this.abort.signal,v=this.video;
+  const ahead=(this.buffered()-v.currentTime)/Math.max(.5,v.playbackRate);
   let want=this.mode;
+  const q=this.clip.quality;
   if(auto){
-   const report=this.video.getVideoPlaybackQuality?.();
-   const dropping=report&&report.totalVideoFrames>48&&report.droppedVideoFrames>report.totalVideoFrames*.1;
-   const hd=this.clip.quality.desktop&&!dropping&&!this.opt.lean&&!navigator.connection?.saveData&&performance.now()>penalty;
-   want=hd&&!first&&ahead>4.5&&nearbyRate>2150000?'desktop':'fast'
+   const report=v.getVideoPlaybackQuality?.();
+   const dropping=report&&report.totalVideoFrames>48&&report.droppedVideoFrames>report.totalVideoFrames*.08;
+   const hd=this.clip.quality.desktop&&!dropping&&!navigator.connection?.saveData&&now()>penalty&&!first&&ahead>4.5;
+   want=hd&&q.desktop&&!this.opt.lean&&nearbyRate>2100000?'desktop':
+        hd&&q.mobile&&nearbyRate>860000?'mobile':'fast'
   }
-  if(!this.MS.isTypeSupported(mime(want)))want='fast';
+  if(!this.MS.isTypeSupported(mime(want))||now()<this.retryAt)want='fast';
+  const queued=this.queued;this.queued=null;
   if(want!=='fast'){
-   try{
-    const start=performance.now();
-    const data=await this.load(i,want,auto?Math.min(4000,Math.max(1600,ahead*620)):9500);
-    if(auto&&performance.now()-start>3550)penalty=performance.now()+45000;
-    return data
-   }catch(e){
-    if(signal.aborted)throw e;
-    penalty=performance.now()+75000;
-    if(!auto){this.mode='fast';this.opt.slow()}
-   }
+   const request=n=>this.load(n,want,auto?9500:25000).catch(()=>null);
+   const active=queued?.key===want&&queued.i===i?queued.data:request(i);
+   const end=(i+1)*4;
+   const more=this.opt.playing()&&end<this.clip.frames/100&&
+      (this.opt.stop==null||end<=Math.max(this.target,this.opt.stop)+.08);
+   if(more&&!first&&ahead>4.5)this.queued={i:i+1,key:want,data:request(i+1)};
+   // Keep sufficient time to fetch the lighter rendition before the buffer runs out.
+   const limit=first?(this.opt.playing()?5200:23500):Math.min(7000,Math.max(750,(ahead-2.2)*1000));
+   let alarm;
+   const late=new Promise(resolve=>{alarm=setTimeout(()=>resolve(null),limit)});
+   const data=await Promise.race([active,late]);clearTimeout(alarm);
+   if(signal.aborted)throw new DOMException('Stopped','AbortError');
+   if(data)return data;
+   if(auto)penalty=now()+50000;
+   else {this.retryAt=now()+30000;this.opt.slow()}
   }
   for(let tries=0;tries<3;tries++){
    try{return await this.load(i,'fast',tries?12000:7500)}
    catch(e){
     if(signal.aborted||tries===2)throw e;
-    if(!tries&&this.clip.quality.mobile)try{return await this.load(i,'mobile',5400)}catch{}
+    if(!tries&&q.mobile)try{return await this.load(i,'mobile',5400)}catch{}
    }
   }
  }
@@ -137,6 +148,7 @@ export class RouteStream{
     await this.update(sb=>sb.appendBuffer(data.init));key=data.key;
    }
    if(this.stopped)return;
+   this.renditions.set(i,data.key);
    await this.update(sb=>sb.appendBuffer(data.chunk));
    if(this.stopped)return;
    if(i===from&&this.target>.001&&v.currentTime<this.target-.08)v.currentTime=this.target;

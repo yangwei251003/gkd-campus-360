@@ -100,11 +100,11 @@ export function closest(values,x){
  return !i||i<values.length&&values[i]-x<x-values[i-1]?i:i-1;
 }
 const visitPhotos=new Set(),districtPhotos=new Set();
-export const shotPath=(k,v)=>(streetDetail&&districtPhotos.has(k+'-'+v)?surfaceRoot+'views/':registeredViews&&visitPhotos.has(k+'-'+v)?modelRoot+'views/':'media/views/')+k+'/'+String(v).padStart(6,'0')+'.webp';
-export const thumbPath=s=>(s.outlook?modelRoot+'fronts/':'media/thumbs/')+s.id+'.webp';
+export const shotPath=(k,v)=>(streetDetail&&districtPhotos.has(k+'-'+v)?surfaceRoot+'views/':registeredViews&&visitPhotos.has(k+'-'+v)?modelRoot+'views/':'media/views/')+k+'/'+String(v).padStart(6,'0')+'.webp?v=110';
+export const thumbPath=s=>(s.outlook?modelRoot+'fronts/':'media/thumbs/')+s.id+'.webp?v=110';
 export const levelName=f=>({M:'中层',B1:'负一层',T:'顶层',R:'天台','1':'一层','2':'二层'}[f]||f);
 export async function dataset(){
- const {tour,ready,plan,field}=await GET('data/guide.json');
+ const {tour,ready,plan,field}=await GET('data/guide.json?v=110');
  const extra=null,compass=null,ledger=null;
  const byKey=new Map,bySlug=new Map;
  tour.stations.forEach((s,i)=>{s.number=i;bySlug.set(s.id,s)});
