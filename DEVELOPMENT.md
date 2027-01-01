@@ -11,8 +11,23 @@
 - `js/geometry.js` 读取模型和材质。坐标以米计，Three.js 用东、上、负北。模型分校园本体、街区、校门、连廊、教学区五层，对应 `model/visit`、`model/visit/street`、`assets/entry`、`assets/portico` 和 `assets/teaching`。每层 draw.json 记录块名、分级索引、量化尺度及偏移。draw.bin 经 gzip 压缩，带 delta 标志的文件由 restoreDelta 还原。
 - `node tools/export.mjs` 输出 `editable/campus.glb`。在支持 EXT_texture_webp 的软件中按部件编辑。保留顶点色、纹理和静态建筑，网页动态水面、日照和着色器效果不随 GLB 导出。这个导出是单向的，替换整个 GLB 不会自动更新网页碰撞。
 - 先运行 `node tools/export.mjs unpack` 解出 80 张贴图。修改 `editable/` 里的同名 WebP 后用 `node tools/export.mjs pack` 更新 `assets/maps.pack`。纹理图集应保持比例、排列与透明通道。可先备份原包。
-- 教学区增量有独立的可编辑生成器 `tools/teaching_fronts.py`。可选 Python 依赖为 numpy、shapely>=2.1、trimesh、fonttools 和 brotli。运行 `python tools/teaching_fronts.py` 会重建教学区资产。对应旧墙体切除在 `js/teaching.js`，台阶通行面和路径连接在 `js/teaching-walk.js`。更改台阶高度后同步调整这里的标高，重新检查双向步行。
+- 教学区增量有独立的可编辑生成器 `tools/teaching_fronts.py`。可选 Python 依赖为 numpy、shapely>=2.1、trimesh、fonttools 和 brotli。请运行 `python tools/ground_levels.py` 统一重建。单独运行基础生成器会丢失新版首层与体育场。对应旧墙体切除在 `js/teaching.js`，台阶通行面和路径连接在 `js/teaching-walk.js`。更改台阶高度后同步调整这里的标高，重新检查双向步行。
 - `js/movement.js` 读取多层行走网格，`js/paths.js` 读取路径图。对应 nav.bin、paths.bin 均为 gzip 数据。地面移动、飞行和输入分别看 `world.js`、`flight.js` 和 `controls.js`。调整镜头后要验证鸟瞰连续缩放、摇杆和转头同时操作、手指抬起、切换人称和降落。
+
+## 首层、楼梯和体育场
+
+在网页工程根目录执行以下命令。使用开发包已有的模型时，无需重新生成。
+
+```sh
+python tools/ground_levels.py
+node tools/check.mjs
+node tools/check-levels.mjs
+```
+
+- `tools/ground_levels.py` 先生成一教、二教、西侧连廊，再加入本次修改。输出 `assets/teaching/draw.json`、`draw.bin` 和 `js/ground-profile.js`。本地无压缩文件无需部署。
+- `js/ground-cut.js` 按楼栋、位置和层高裁开旧的网格，保留未改立面。局部平面沿校园坐标旋转 7°。体育场坡道中心线由生成器同时写给通行层。增量碰撞和双向路径在 `js/ground-walk.js`。
+- 第二项检查覆盖网格索引、纹理和站点。第三项检查从 12 栋到 114 处地点的双向路径，沿坡道中线和左右偏移线、池塘转角、庭院通道、服务路及 8、9 栋楼梯做 10 项往返测试，并在脚底上方 0.36、1.05、1.72 米处抽查建筑相交。
+- 复核素材包括 0276 的 09:29–10:50 和 12:38–13:53，0277 的 02:06–02:22 和 03:42–04:30，0279 的 04:41–06:58 和 13:40–13:52，0281 的 00:00–01:15。链接见首页。离开镜头的房间、看不清的内侧场线和层高未做现场测量。
 
 ## 1.1 连续实景
 

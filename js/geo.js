@@ -11,10 +11,11 @@ export const formatTime=(x,total=false)=>{
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Queue independent versioned files as soon as 3D is selected, never on 2D-only visits.
 const pending=new Map();
+const modelURL=path=>path.startsWith('assets/teaching/draw.')?path+'?v=111':path;
 export function earlyAssets(){
  for(const part of [modelRoot,surfaceRoot,entryRoot,walkRoot,'assets/teaching/']){
   for(const name of ['draw.json','draw.bin']){
-   const path=part+name;
+   const path=modelURL(part+name);
    if(!pending.has(path))pending.set(path,fetch(path).catch(()=>null));
   }
  }
@@ -23,6 +24,7 @@ export function earlyAssets(){
  }
 }
 export async function requestAsset(path){
+ path=modelURL(path);
  if(!pending.has(path))return fetch(path);
  const r=pending.get(path);pending.delete(path);return (await r)||fetch(path);
 }
@@ -104,7 +106,7 @@ export const shotPath=(k,v)=>(streetDetail&&districtPhotos.has(k+'-'+v)?surfaceR
 export const thumbPath=s=>(s.outlook?modelRoot+'fronts/':'media/thumbs/')+s.id+'.webp?v=110';
 export const levelName=f=>({M:'中层',B1:'负一层',T:'顶层',R:'天台','1':'一层','2':'二层'}[f]||f);
 export async function dataset(){
- const {tour,ready,plan,field}=await GET('data/guide.json?v=110');
+ const {tour,ready,plan,field}=await GET('data/guide.json?v=111');
  const extra=null,compass=null,ledger=null;
  const byKey=new Map,bySlug=new Map;
  tour.stations.forEach((s,i)=>{s.number=i;bySlug.set(s.id,s)});

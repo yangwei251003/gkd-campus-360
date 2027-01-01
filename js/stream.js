@@ -89,7 +89,7 @@ export class RouteStream{
   if(auto){
    const report=v.getVideoPlaybackQuality?.();
    const dropping=report&&report.totalVideoFrames>48&&report.droppedVideoFrames>report.totalVideoFrames*.08;
-   const hd=this.clip.quality.desktop&&!dropping&&!navigator.connection?.saveData&&now()>penalty&&!first&&ahead>4.5;
+   const hd=!dropping&&!navigator.connection?.saveData&&now()>penalty&&!first&&ahead>4.5;
    want=hd&&q.desktop&&!this.opt.lean&&nearbyRate>2100000?'desktop':
         hd&&q.mobile&&nearbyRate>860000?'mobile':'fast'
   }

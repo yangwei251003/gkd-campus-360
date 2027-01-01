@@ -1,3 +1,4 @@
+import {patchLevels,reconcile} from './ground-walk.js';
 /* ENU in metres. Navigation follows a smooth envelope through the stone
  * tread centres. Do not alter the filmed hallway north of the staircase. */
 const c=.99254615164,s=.121869343405;
@@ -82,6 +83,7 @@ export function patchTeachingWalk(layers){
  };
  edit(-429,-371,101,211,west);
  edit(-309,-255,130,190,east);
+ patchLevels(layers);
 }
 
 export function connectTeaching(net,nav,sweep){
@@ -121,4 +123,5 @@ export function connectTeaching(net,nav,sweep){
   }
  }
  nearest(point(111.48,61.24,.343));
+ reconcile(net,nav,sweep,point,nearest,link);
 }

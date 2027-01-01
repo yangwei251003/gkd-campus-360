@@ -2,7 +2,7 @@
 
 刚到校，想知道从宿舍到教学楼怎么走？打开地图找楼，切进第一人称走一遍，再用实拍全景记住门口和路口。点实景下方的播放键，沿 8 段拍摄路线连续前进，拖动画面可以转头。手机和电脑都能直接打开。
 
-**[打开校园漫游](https://yangwei251003.github.io/gkd-campus-360/)**　·　[全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　·　[校园地图](https://yangwei251003.github.io/gkd-campus-360/#mode=map)　·　[下载两分钟飞越短片](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4)　·　[开发资源](https://github.com/yangwei251003/gkd-campus-360/releases)
+**[打开校园漫游](https://yangwei251003.github.io/gkd-campus-360/)**　·　[全校鸟瞰](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)　·　[校园地图](https://yangwei251003.github.io/gkd-campus-360/#mode=map)　·　[下载两分钟飞越短片](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-share.mp4)　·　[开发资源](https://github.com/yangwei251003/gkd-campus-360/releases/tag/v1.1.0)
 
 [![广科大广州校区的三维鸟瞰，点击进入可交互的全校视图](screenshots/campus.jpg)](https://yangwei251003.github.io/gkd-campus-360/#mode=world&eye=bird)
 
@@ -41,8 +41,24 @@
 ## 从实景里认路
 
 - **跟着镜头走**　从 [12 栋侧门](https://yangwei251003.github.io/gkd-campus-360/#place=dorm12) 点播放。拖动进度条可以定位到这段路线里的具体时刻，前进和后退每次约 1.6 秒。上一地点和下一地点可直接换站。遇到停录间隔，默认停在原地。
-- **看清楼名和入口**　到站时先显示预览图，再加载 3840 × 1920 的全景。连续播放优先使用流畅版。视频不含现场声音，手机端建议使用 Wi-Fi。
+- **看清楼名和入口**　到站时先显示预览图，再加载 3840 × 1920 的全景。连续播放可选自动、流畅、高清 HD 和高清 4K。网络慢时暂时改用流畅画质。仅支持原生 HLS 的浏览器使用流畅版。视频不含现场声音，手机端建议使用 Wi-Fi。
 - **从空中看路线**　[从 12 栋上空开始](https://yangwei251003.github.io/gkd-campus-360/#place=dorm12&mode=world&eye=first&layer=mesh&fly=112&az=253&el=-25)，切回实景时会选择附近的拍摄位置。三维视角可以自由移动，实拍只能沿实际拍摄轨迹前进。
+
+## 对着实拍走一遍
+
+下表把相同拍摄时刻的实景和三维入口放在一起。镜头朝向、角色身高和场景光照会影响构图。台阶尺寸、遮挡处和未拍到的部分按可见轮廓估计，实际通行请以现场为准。
+
+| 位置 | 切换视角 | 看哪里 |
+| --- | --- | --- |
+| 体育场左坡 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0277&t=238&az=105&el=1&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0277&t=238&az=105&el=1&mode=world&eye=first&layer=mesh) | 沿弯道走到看台侧的跑道入口 |
+| 架空球场 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=784&az=3&el=-2&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=784&az=3&el=-2&mode=world&eye=first&layer=mesh) | 查看网柱、场线和通行带 |
+| 4 栋宿舍 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=628&az=179&el=6&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=628&az=179&el=6&mode=world&eye=first&layer=mesh) | 辨认树荫后的玻璃门窗 |
+| 5 栋宿舍 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=584&az=157&el=3&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0276&t=584&az=157&el=3&mode=world&eye=first&layer=mesh) | 从林荫路看门厅和有窗的房间 |
+| 8 栋北面 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0281&t=7&az=190&el=3&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0281&t=7&az=190&el=3&mode=world&eye=first&layer=mesh) | 看白色翼墙下的退进空间。起飞后可看高层连成一体的部分 |
+| 8 栋正面 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=825&az=329&el=0&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=825&az=329&el=0&mode=world&eye=first&layer=mesh) | 对照围墙与分段上行的楼梯 |
+| 9 栋 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=828&az=103&el=-3&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=828&az=103&el=-3&mode=world&eye=first&layer=mesh) | 三角草坪分开两侧台阶 |
+| 池塘边 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=312&az=298&el=0&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=312&az=298&el=0&mode=world&eye=first&layer=mesh) | 沿楼梯旁的通道进入花园 |
+| 服务大厅旁 | [实拍](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=388&az=202&el=-2&mode=view) · [三维](https://yangwei251003.github.io/gkd-campus-360/#clip=0279&t=388&az=202&el=-2&mode=world&eye=first&layer=mesh) | 从连廊下穿过十字路口 |
 
 ## 这张地图如何做成
 
@@ -54,8 +70,8 @@
 
 | 下载 | 用途 |
 | --- | --- |
-| [开发包](https://github.com/yangwei251003/gkd-campus-360/archive/refs/heads/main.zip) | 源码、站点预览、路线、贴图、模型及本机启动工具。4K 原图和连续实拍需联网 |
-| [校园模型 GLB](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/campus-glb.zip) | 直接导入支持 WebP 纹理的三维编辑器，575 个网格部件 |
+| [开发包](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.1.0/campus-dev.zip) | 源码、站点预览、路线、贴图、模型及本机启动工具。4K 原图和连续实拍需联网 |
+| [校园模型 GLB](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.1.0/campus-glb.zip) | 直接导入支持 WebP 纹理的三维编辑器，580 个网格部件 |
 | [飞越广科大 · 高清版](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-1080p.mp4) | 1080p，30 帧/秒，19 段飞行和 42 处位置标注 |
 | [同步音效与时间码](https://github.com/yangwei251003/gkd-campus-360/releases/download/v1.0.0/fpv-sfx.zip) | 两分钟独立音效轨及 33 条动作时间码 |
 

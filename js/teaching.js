@@ -1,3 +1,4 @@
+import {reviseGround} from './ground-cut.js';
 import {teachingGarden} from './teaching-walk.js';
 /** Local frame of the teaching courts. Mesh vertices use east, up, -north. */
 const c=.99254615164,s=.121869343405;
@@ -7,6 +8,7 @@ const clamp=u=>Math.max(0,Math.min(1,u));
  * index prefix for distance-based rendering.
  */
 export function reshapeTeaching(g,tag){
+ reviseGround(g,tag);
  const first=tag==='academic/t1',sixth=tag==='academic/t6',gallery=tag==='academic/connecting-gallery',tree=tag==='foliage/-3_0';
  if(!first&&!sixth&&!gallery&&!tree)return;
  const p=g.attributes.position.array,n=p.length/3;
